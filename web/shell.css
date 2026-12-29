@@ -77,15 +77,6 @@ textarea {
   inset: 0;
   z-index: -1;
 }
-/* Sparks of the blast fly in front of the page. */
-[data-scene="blast"] #backdrop {
-  z-index: auto;
-  pointer-events: none;
-}
-[data-scene="blast"] .chatRail,
-[data-scene="blast"] .chatPane {
-  position: relative;
-}
 
 /* Plain buttons of the chat */
 :where(
@@ -126,11 +117,6 @@ body:not(.withRail) :is(.chatRail, .railShade, .threadHeading) {
 @media (min-width: 901px) {
   .railShade {
     display: none;
-  }
-}
-@media (max-width: 900px) {
-  [data-scene="blast"] .chatRail {
-    position: absolute;
   }
 }
 .main-tabbar {
@@ -443,13 +429,10 @@ body:not(.debug) .thoughts.live,
 }
 
 /* Start screen: a big word on the painted scenes, a question on paper. */
-.halo,
 .introAsk,
+[data-scene="brutal"] .introTitle,
 [data-scene="paper"] .introTitle {
   display: none;
-}
-:is([data-scene="aurora"], [data-scene="dawn"]) .halo {
-  display: block;
 }
 [data-scene="paper"] .introAsk {
   display: inline;
@@ -619,4 +602,168 @@ dialog {
   .chatRail .scenePicker {
     display: none;
   }
+}
+
+/* Accounts, on the chat page */
+button.railProfile {
+  text-align: left;
+}
+button.railProfile:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.cinema .chatRail .railFoot button.railProfile {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  padding: 6px;
+}
+#account-list {
+  display: grid;
+  gap: 4px;
+}
+#account-list .accountRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 8px;
+}
+#account-list .profileAvatar {
+  background: var(--tint);
+  color: var(--ink);
+}
+#account-list .profileDetails {
+  color: var(--muted);
+}
+#account-list .profileDetails strong {
+  color: var(--ink);
+}
+.switching {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg, var(--surface)) 78%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+  animation: switchIn 0.6s ease-out;
+  transition: opacity 0.6s ease;
+}
+.switching[hidden] {
+  display: none;
+}
+.switching.leave {
+  opacity: 0;
+}
+.switchSaid {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.switchText {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  padding: 0 24px;
+}
+.switchText span {
+  --dim: color-mix(in srgb, var(--ink) 42%, transparent);
+  grid-area: 1 / 1;
+  max-width: 520px;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  text-align: center;
+  text-wrap: balance;
+  color: transparent;
+  background: linear-gradient(100deg, var(--dim) 40%, var(--ink) 50%, var(--dim) 60%) 100% 0 / 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: switchText 0.45s 0.3s ease-out backwards, switchShine 2.1s linear infinite;
+}
+.switchText .off {
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+:is(.switching.ready, .switching.failed) span {
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  background: none;
+}
+@keyframes switchText {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+@keyframes switchIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes switchShine {
+  to {
+    background-position: -20% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switching,
+  .switchText span {
+    animation: none;
+    transition: none;
+  }
+  .switchText span {
+    color: var(--dim);
+    background: none;
+  }
+}
+
+/* Questions left today */
+.usageRing {
+  width: 26px;
+  height: 26px;
+  fill: none;
+}
+.usageRing circle {
+  stroke: currentColor;
+  stroke-width: 3;
+  opacity: 0.18;
+}
+.usageRing .left {
+  opacity: 1;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dasharray 0.6s ease;
+}
+.usageRing rect {
+  fill: currentColor;
+  opacity: 0.3;
+}
+.usageButton.low .left {
+  stroke: #d9480f;
+}
+.usageText,
+.usageTitle {
+  margin: 0;
+}
+.usageText strong {
+  font-size: 22px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+.usageTitle {
+  margin: 18px 0 8px;
+  font-weight: 600;
 }

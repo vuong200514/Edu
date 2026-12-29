@@ -17,8 +17,8 @@ from backend.mcp_middleware import auth_header as auth
 from backend.test_school_session import Source
 
 
-LOOKUP = 'Mình đang đối chiếu điểm giữa kỳ và cuối kỳ.'
-SUMMARY = 'Mình đang tổng hợp kết quả theo học kỳ.'
+LOOKUP = 'Đối chiếu điểm giữa kỳ và cuối kỳ.'
+SUMMARY = 'Tổng hợp kết quả theo học kỳ.'
 ANSWER = 'Đã đối chiếu kết quả học tập.'
 KEY = 'offline-key-for-progress-tests'
 PRIVATE = 'PRIVATE_REASONING_SENTINEL'
@@ -41,6 +41,10 @@ def public_steps(events):
 
 
 class ProviderProgressTests(IsolatedAsyncioTestCase):
+    def test_labels_name_the_work_without_a_pronoun(self):
+        for lead in ('Mình đang ', 'mình đang ', 'Tôi đang ', 'Chúng tôi đang ', 'Đang ', 'Mình ', ''):
+            self.assertEqual(progress.clean(lead + 'đối chiếu điểm giữa kỳ.'), 'Đối chiếu điểm giữa kỳ.')
+
     async def run_provider(self, provider, events):
         tools = deepcopy([*host.tools_for_tables(['subject_scores']), FINISH])
         original = deepcopy(tools)
@@ -98,13 +102,13 @@ class ProviderProgressTests(IsolatedAsyncioTestCase):
 
     def test_fragment_never_publishes_partial_malformed_or_private_text(self):
         for fragment in (
-            '{"progress":"Mình đang tra cứu',
+            '{"progress":"Tra cứu',
             '{"progress":"' + LOOKUP + '"invalid',
             '{"progress":["' + LOOKUP + '"]}',
             '{"sql":"SELECT 1","progress":"' + LOOKUP + '"}',
-            '{"progress":"Mình đang xem điểm của Nguyễn Văn Minh.",',
-            '{"progress":"Mình đang kiểm tra ' + KEY + '",',
-            '{"progress":"Mình đang đọc ' + QUERY['sql'] + '",',
+            '{"progress":"Xem điểm của Nguyễn Văn Minh.",',
+            '{"progress":"Kiểm tra ' + KEY + '",',
+            '{"progress":"Đọc ' + QUERY['sql'] + '",',
         ):
             with self.subTest(fragment=fragment):
                 self.assertIsNone(progress.intent(fragment))
@@ -212,8 +216,8 @@ class ChatProgressTests(IsolatedAsyncioTestCase):
         for lookup, summary, expected in [
             (None, None, {}),
             ('   ', '', {}),
-            ('Mình đang chạy ' + QUERY['sql'], 'Mình đang dùng ' + KEY, {}),
-            ('Mình đang tra điểm của Nguyễn Văn Minh.', ['invalid progress'], {}),
+            ('Chạy ' + QUERY['sql'], 'Dùng ' + KEY, {}),
+            ('Tra điểm của Nguyễn Văn Minh.', ['invalid progress'], {}),
             (None, SUMMARY, {'finish': SUMMARY}),
             (LOOKUP, {'label': SUMMARY}, {'mcp_1': LOOKUP}),
         ]:

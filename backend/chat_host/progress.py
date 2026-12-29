@@ -7,13 +7,13 @@ from copy import deepcopy
 
 
 _FIELD_DESCRIPTION = (
-    'Một câu tiếng Việt ngắn, dễ hiểu về việc đang làm và mục đích. Không SQL, tên công cụ, '
+    'Một câu tiếng Việt ngắn, dễ hiểu về việc đang làm và mục đích. Bắt đầu bằng động từ, không xưng hô, không viết “Mình đang”. Không SQL, tên công cụ, '
     'schema, JSON, tên riêng, ID, số liệu, thông tin riêng tư hay suy luận.'
 )
 GUIDANCE = (
     'Trong mỗi lượt JSON, kể cả finish, viết trường tiến trình progress đầu tiên nếu có. '
     f'{_FIELD_DESCRIPTION} Tối đa 140 ký tự. Chỉ viết hoa đầu câu, không dùng chữ số hay tên '
-    'bảng, cột. Ví dụ “Mình đang đối chiếu điểm để tìm những môn cần cải thiện.”'
+    'bảng, cột. Ví dụ “Đối chiếu điểm để tìm những môn cần cải thiện.”'
 )
 _OLD_EXPLANATION = 'First, one brief Vietnamese action with scope and criterion. No SQL or private reasoning.'
 
@@ -66,6 +66,10 @@ _WORD = r'[a-eghik-vxyàáâãèéêìíòóôõùúýăđĩũơưạ-ỹ]{1,7}'
 _PROSE = re.compile(rf'{_WORD}(?:,? {_WORD})*')
 
 
+# The step list names the work only. Drop a pronoun the model adds anyway.
+_LEAD = re.compile(r'^(?:(?:mình|tôi|em|chúng tôi) (?:đang )?|đang )', re.I)
+
+
 def clean(value):
     """Accept one public Vietnamese action. Reject the whole label on any unsafe suffix."""
     if not isinstance(value, str) or len(value) > 1024:
@@ -77,7 +81,8 @@ def clean(value):
     body = _SUBJECT.sub(lambda match: match[0].lower(), body)
     if not _PROSE.fullmatch(body) or not _ACTION.match(body) or _UNSAFE.search(body):
         return ''
-    return text
+    text = _LEAD.sub('', text)
+    return text[:1].upper() + text[1:]
 
 
 _FIRST_FIELD = re.compile(r'^\s*\{\s*"progress"\s*:\s*(?=")')

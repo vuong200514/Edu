@@ -1,0 +1,80 @@
+# The whole demo with sample data: docker compose -f compose.demo.yaml up --build -d --wait
+# Then open http://127.0.0.1:8010. The databases have no port on this computer, so the
+# default passwords below stay inside this private network. Change them on a shared server.
+name: lms-chat-demo
+
+x-chat-build: &chat-build
+  context: .
+  dockerfile: docker/Chat.Dockerfile
+
+x-chat-env: &chat-env
+  CLICKHOUSE_HOST: clickhouse
+  CLICKHOUSE_AUTH_READER_PASSWORD: ${CLICKHOUSE_AUTH_READER_PASSWORD:-demo-auth-reader}
+  CLICKHOUSE_QUERY_RUNNER_PASSWORD: ${CLICKHOUSE_QUERY_RUNNER_PASSWORD:-demo-query-runner}
+  # Permission checks and the per-person accounts need the owner.
+  CLICKHOUSE_OWNER_PASSWORD: ${CLICKHOUSE_OWNER_PASSWORD:-demo-owner}
+  MCP_SCHOOL_DATABASE: school_full_demo
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8-alpine
+    environment:
+      CLICKHOUSE_USER: ai_owner
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_OWNER_PASSWORD:-demo-owner}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes: [clickhouse:/var/lib/clickhouse]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8123/ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Holds the sample records only while they are copied into ClickHouse.
+  sample-postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: demo-sample
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Runs once and exits. The only service that can reach PostgreSQL.
+  setup:
+    image: lms-chat:demo
+    build: *chat-build
+    command: ["python", "-m", "backend.demo_setup"]
+    healthcheck: {disable: true}
+    environment:
+      <<: *chat-env
+      MCP_CLICKHOUSE_DEMO: "0"
+      POSTGRES_OLTP_URL: postgresql://postgres:demo-sample@sample-postgres:5432/postgres
+    depends_on:
+      clickhouse: {condition: service_healthy}
+      sample-postgres: {condition: service_healthy}
+
+  chat:
+    image: lms-chat:demo
+    build: *chat-build
+    ports: ["127.0.0.1:${CHAT_PORT:-8010}:8000"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      <<: *chat-env
+      MCP_CLICKHOUSE_DEMO: "1"
+      WIDGET_PERSONA: ${WIDGET_PERSONA:-gd_minhtri}
+      WIDGET_SWITCH_ACCOUNTS: ${WIDGET_SWITCH_ACCOUNTS:-0}
+      WIDGET_DAILY_QUESTIONS: ${WIDGET_DAILY_QUESTIONS:-100}
+      WIDGET_API_KEY: ${WIDGET_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-kingofapi}
+      LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+    volumes: [chat:/app/data]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+    restart: unless-stopped
+
+volumes:
+  clickhouse:
+  chat:

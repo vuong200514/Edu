@@ -1,16 +1,14 @@
 "use strict";
 /* The frame around the chat: sidebar with saved chats, themes, settings and the debug switch. */
-window.createShell = ({ onNew, onOpen, onDebug }) => {
+window.createShell = ({ onNew, onOpen, onDebug, chatUrl = "/api/chat/" }) => {
   const $ = (id) => document.getElementById(id);
   const root = document.body;
   const narrow = matchMedia("(max-width: 900px)");
   const scenes = [
     { id: "paper", name: "Tối giản", light: true },
-    { id: "blast", name: "Bùng nổ", light: false },
+    { id: "brutal", name: "Neubrutalism", light: true },
     { id: "day", name: "Ban ngày", light: true },
     { id: "night", name: "Ban đêm", light: false },
-    { id: "aurora", name: "Cực quang tối", light: false },
-    { id: "dawn", name: "Cực quang sáng", light: true },
   ];
 
   // The page still works when the browser blocks storage.
@@ -35,13 +33,13 @@ window.createShell = ({ onNew, onOpen, onDebug }) => {
 
   // ---------------------------------------------------------------- themes
   const paint = window.createBackdrop($("backdrop"));
-  const view = { scene: "day", calm: false, thinking: false };
+  const view = { scene: scenes[0].id, calm: false };
   function setView(change) {
     Object.assign(view, change);
     paint({ ...view });
   }
   function setScene(id) {
-    const scene = scenes.find((s) => s.id === id) || scenes.find((s) => s.id === "day");
+    const scene = scenes.find((s) => s.id === id) || scenes[0];
     root.dataset.scene = scene.id;
     root.dataset.theme = scene.light ? "light" : "dark";
     document.querySelectorAll(".thumb").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === scene.id)));
@@ -95,7 +93,7 @@ window.createShell = ({ onNew, onOpen, onDebug }) => {
   }
 
   // ---------------------------------------------------------------- debug
-  let debug = recall("lms.debug") === "1";
+  let debug = !!$("btn-debug") && recall("lms.debug") === "1";
   function setDebug(on, keep = true) {
     debug = on;
     if (keep) remember("lms.debug", on ? "1" : "0");
@@ -103,7 +101,7 @@ window.createShell = ({ onNew, onOpen, onDebug }) => {
     $("btn-debug").setAttribute("aria-pressed", String(on));
     onDebug(on);
   }
-  $("btn-debug").addEventListener("click", () => setDebug(!debug));
+  $("btn-debug")?.addEventListener("click", () => setDebug(!debug));
 
   // ---------------------------------------------------------------- saved chats, only in this browser
   let connection;
@@ -191,7 +189,7 @@ window.createShell = ({ onNew, onOpen, onDebug }) => {
     if (active === thread.id) onNew();
     renderThreads();
     // The server also keeps the words of this chat to answer follow-ups.
-    fetch("/api/chat/" + encodeURIComponent(thread.id), { method: "DELETE" })
+    fetch(chatUrl + encodeURIComponent(thread.id), { method: "DELETE" })
       .then((r) => { if (!r.ok) throw new Error(); })
       .catch(() => warn("Đã xóa trên trình duyệt, nhưng máy chủ chưa xóa được bản của nó."));
   }
@@ -270,7 +268,7 @@ window.createShell = ({ onNew, onOpen, onDebug }) => {
 
   setRail(!narrow.matches);
   root.classList.toggle("debug", debug);
-  $("btn-debug").setAttribute("aria-pressed", String(debug));
+  $("btn-debug")?.setAttribute("aria-pressed", String(debug));
   setScene(recall("lms.scene"));
   renderThreads();
 
@@ -279,7 +277,7 @@ window.createShell = ({ onNew, onOpen, onDebug }) => {
     get debug() { return debug; },
     get notice() { return notice; },
     find: (id) => threads.find((t) => t.id === id),
-    setBusy(on) { busy = on; setView({ thinking: on }); renderThreads(); },
+    setBusy(on) { busy = on; renderThreads(); },
     setCalm(calm) { setView({ calm }); },
   };
 };

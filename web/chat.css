@@ -207,7 +207,7 @@
 :is([data-scene="day"], [data-scene="night"]) .editor.welcome .chatViewport {
   margin-top: clamp(0px, 5vh, 64px);
 }
-:is([data-scene="night"], [data-scene="aurora"]) .intro :is(p, button) {
+[data-scene="night"] .intro :is(p, button) {
   text-shadow: 0 1px 10px #030711cc;
 }
 .intro h1 {
@@ -226,33 +226,6 @@
   margin: 10px 0 0;
   line-height: 1.5;
   color: var(--soft);
-}
-[data-scene="aurora"] .intro h1 {
-  background: linear-gradient(
-    105deg,
-    #8ff0dd,
-    #f4f6ff 38%,
-    #c7c4ff 66%,
-    #eda6f7
-  );
-  background-clip: text;
-  color: transparent;
-}
-[data-scene="dawn"] .intro h1 {
-  background: linear-gradient(105deg, #1f6f9c, #35318f 48%, #96389f);
-  background-clip: text;
-  color: transparent;
-}
-:is([data-scene="aurora"], [data-scene="dawn"]) .intro :is(h1, p) {
-  text-align: center;
-}
-:is([data-scene="aurora"], [data-scene="dawn"]) .intro h1 {
-  font-size: clamp(46px, 4.6vw, 70px);
-  line-height: 1.24;
-  margin: 0;
-}
-:is([data-scene="aurora"], [data-scene="dawn"]) .intro p {
-  margin-top: 2px;
 }
 /* Composer */
 .fillHint {
@@ -435,11 +408,6 @@
   }
   .intro h1 {
     font-size: clamp(46px, 4.6vw, 64px);
-  }
-  .halo {
-    width: 132px;
-    height: 132px;
-    margin: -26px auto -18px;
   }
   .cinema .welcome .conversation {
     padding: 4px 0 18px;

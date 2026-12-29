@@ -7,14 +7,14 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='22' text-anchor='middle' fill='white' font-family='Arial' font-weight='800' font-size='11'%3EMCP%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/static/fonts.css?v=20261228ui" />
   <link rel="stylesheet" href="/static/styles.css?v=20261228ui" />
-  <link rel="stylesheet" href="/static/live-schema.css?v=20261229clickhouse" />
-  <link rel="stylesheet" href="/static/chat.css?v=20261229progress" />
-  <link rel="stylesheet" href="/static/theme.css?v=20261228ui" />
-  <link rel="stylesheet" href="/static/scene.css?v=20261228ui" />
-  <link rel="stylesheet" href="/static/shell.css?v=20261229progress" />
-  <link rel="stylesheet" href="/static/permissions.css?v=20261228catalog" />
+  <link rel="stylesheet" href="/static/live-schema.css?v=20261229merge" />
+  <link rel="stylesheet" href="/static/chat.css?v=20261229merge" />
+  <link rel="stylesheet" href="/static/theme.css?v=20261229merge" />
+  <link rel="stylesheet" href="/static/scene.css?v=20261229merge" />
+  <link rel="stylesheet" href="/static/shell.css?v=20261229merge" />
+  <link rel="stylesheet" href="/static/permissions.css?v=20261229merge" />
 </head>
-<body class="cinema withRail" data-theme="light" data-scene="day">
+<body class="cinema withRail" data-theme="light" data-scene="paper">
   <!-- Icons from Lucide, ISC License. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-square-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol>
@@ -140,7 +140,7 @@
             </div>
             <textarea id="chat-input" class="composer" rows="1" placeholder="Nhập câu hỏi của bạn…" aria-label="Câu hỏi cho AI" autocomplete="off" spellcheck="false"></textarea>
             <footer>
-              <button type="button" class="allSamples" id="btn-samples" title="Câu hỏi mẫu"><svg class="icon" aria-hidden="true"><use href="#i-book-open-text"/></svg><span>Câu mẫu</span></button>
+              <button type="button" class="allSamples" id="btn-samples" title="Các câu hỏi thường gặp"><svg class="icon" aria-hidden="true"><use href="#i-book-open-text"/></svg><span>Các câu hỏi thường gặp</span></button>
               <button type="button" class="allSamples" id="model-pill" data-open-settings title="Đổi nguồn trả lời"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg><span id="model-name">Cục bộ</span></button>
               <span class="spacer"></span>
               <button type="button" class="fillHint" id="btn-fill" title="Điền câu gợi ý" aria-label="Điền câu gợi ý" hidden>Tab</button>
@@ -376,8 +376,8 @@
     </div>
   </dialog>
 
-  <dialog class="examplesDialog" id="samples-dialog" aria-label="Câu hỏi mẫu">
-    <h3>Câu hỏi mẫu<button type="button" data-close-dialog aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></h3>
+  <dialog class="examplesDialog" id="samples-dialog" aria-label="Các câu hỏi thường gặp">
+    <h3>Các câu hỏi thường gặp<button type="button" data-close-dialog aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></h3>
     <div id="samples-list"></div>
   </dialog>
 
@@ -388,11 +388,13 @@
   <script src="/static/documents.js?v=20261228iam"></script>
   <script src="/static/live-database.js?v=20261229clickhouse"></script>
   <script src="/static/feedback.js?v=20261228ui"></script>
-  <script src="/static/scene.js?v=20261228ui"></script>
-  <script src="/static/shell.js?v=20261228iam"></script>
-  <script src="/static/chat-table.js?v=20261228ui"></script>
-  <script src="/static/permissions.js?v=20261229clickhouse"></script>
-  <script src="/static/main.js?v=20261229clickhouse"></script>
-  <script src="/static/live-schema.js?v=20261229clickhouse"></script>
+  <script src="/static/scene.js?v=20261229merge"></script>
+  <script src="/static/shell.js?v=20261229merge"></script>
+  <script src="/static/chat-table.js?v=20261229merge"></script>
+  <script src="/static/column-labels.js?v=20261229merge"></script>
+  <script src="/static/markdown.js?v=20261229merge"></script>
+  <script src="/static/permissions.js?v=20261229merge"></script>
+  <script src="/static/main.js?v=20261229merge"></script>
+  <script src="/static/live-schema.js?v=20261229merge"></script>
 </body>
 </html>

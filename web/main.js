@@ -55,114 +55,7 @@
     el._t = setTimeout(() => el.classList.remove("show"), 1800);
   }
 
-  function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function formatInlineMd(raw) {
-    let s = escapeHtml(raw || "");
-    s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
-    s = s.replace(/`([^`]+)`/g, '<code class="inline">$1</code>');
-    return s;
-  }
-
-  function isMdTableSep(line) {
-    const t = line.trim();
-    return /^\|?(\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?$/.test(t);
-  }
-
-  function splitMdTableRow(line) {
-    let t = line.trim();
-    if (t.startsWith("|")) t = t.slice(1);
-    if (t.endsWith("|")) t = t.slice(0, -1);
-    return t.split("|").map((c) => c.trim());
-  }
-
-  function formatSimpleMarkdown(text) {
-    const lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
-    const out = [];
-    let i = 0;
-
-    while (i < lines.length) {
-      const line = lines[i];
-      const trimmed = line.trim();
-
-      if (!trimmed) {
-        i++;
-        continue;
-      }
-
-      // Markdown Table
-      if (trimmed.includes("|") && i + 1 < lines.length && isMdTableSep(lines[i + 1])) {
-        const headers = splitMdTableRow(line);
-        i += 2;
-        const bodyRows = [];
-        while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
-          bodyRows.push(splitMdTableRow(lines[i]));
-          i++;
-        }
-        const thead = headers.map((h) => `<th>${formatInlineMd(h)}</th>`).join("");
-        const tbody = bodyRows
-          .map((r) => `<tr>${headers.map((_, idx) => `<td>${formatInlineMd(r[idx] ?? "")}</td>`).join("")}</tr>`)
-          .join("");
-        out.push(`<div class="md-table-wrap"><table class="data-table"><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table></div>`);
-        continue;
-      }
-
-      // Headings
-      const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
-      if (hMatch) {
-        const lvl = Math.min(4, hMatch[1].length + 1);
-        out.push(`<h${lvl} class="md-h">${formatInlineMd(hMatch[2])}</h${lvl}>`);
-        i++;
-        continue;
-      }
-
-      // Bullet list
-      if (/^[-•*]\s+/.test(trimmed)) {
-        const items = [];
-        while (i < lines.length && /^[-•*]\s+/.test(lines[i].trim())) {
-          items.push(`<li>${formatInlineMd(lines[i].trim().replace(/^[-•*]\s+/, ""))}</li>`);
-          i++;
-        }
-        out.push(`<ul class="md-list">${items.join("")}</ul>`);
-        continue;
-      }
-
-      // Numbered list
-      if (/^\d+\.\s+/.test(trimmed)) {
-        const items = [];
-        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
-          items.push(`<li>${formatInlineMd(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
-          i++;
-        }
-        out.push(`<ol class="md-list">${items.join("")}</ol>`);
-        continue;
-      }
-
-      // Regular paragraph lines
-      const para = [];
-      while (
-        i < lines.length &&
-        lines[i].trim() &&
-        !/^[-•*]\s+/.test(lines[i].trim()) &&
-        !/^\d+\.\s+/.test(lines[i].trim()) &&
-        !/^#{1,4}\s+/.test(lines[i].trim()) &&
-        !(lines[i].includes("|") && i + 1 < lines.length && isMdTableSep(lines[i + 1]))
-      ) {
-        para.push(formatInlineMd(lines[i]));
-        i++;
-      }
-      out.push(`<p class="md-p">${para.join("<br/>")}</p>`);
-    }
-
-    return out.join("");
-  }
+  const { escapeHtml, formatSimpleMarkdown } = window.markdown;
 
   function copyText(text) {
     const ta = document.createElement("textarea");
@@ -666,7 +559,6 @@
       : schema.connected ? "Hỏi về bảng, số liệu hoặc tài liệu của cơ sở dữ liệu ClickHouse đang chọn."
       : "DDL chỉ mô tả cấu trúc ClickHouse. Không có bản ghi hoặc tài liệu đi kèm.";
     return `<div class="intro">
-      <canvas class="halo" aria-hidden="true"></canvas>
       <h1><span class="introTitle">${schema ? "Dữ liệu" : "Học vụ"}</span><span class="introAsk">Bạn muốn biết gì?</span></h1>
       <p class="introText">${escapeHtml(introText())}</p>
       ${hint ? `<p>${hint}</p>` : ""}
@@ -866,69 +758,7 @@
   // =========================================================================
   // CHAT STREAMING (SSE: thinking_step, wire_log, table_ready, answer_delta, done)
   // =========================================================================
-  const FRIENDLY_COL_LABELS = {
-    term_id: "Học kỳ",
-    school_year_label: "Năm học",
-    school_year_id: "Mã năm",
-    school_name: "Cơ sở",
-    edu_level_code: "Cấp học",
-    program_name: "Hệ đào tạo",
-    grade_level_num: "Khối",
-    classroom_name: "Lớp",
-    subject_name: "Môn học",
-    student_name: "Học sinh / SV",
-    student_display_tag: "Mã định danh",
-    so_hs: "Sĩ số",
-    student_count: "Sĩ số",
-    tx_avg: "ĐTB TX",
-    gk: "Điểm GK",
-    ck: "Điểm CK",
-    term_avg: "ĐTB Học kỳ",
-    dtb_gk: "ĐTB GK",
-    dtb_ck: "ĐTB CK",
-    avg_ck: "ĐTB CK",
-    ck_min: "CK thấp nhất",
-    min_ck: "CK thấp nhất",
-    ck_max: "CK cao nhất",
-    drop_gk_ck: "Mức tụt (GK-CK)",
-    sl_ck_duoi_5: "SL CK < 5.0",
-    sl_dtb_duoi_5: "SL ĐTB < 5.0",
-    sl_chua_ck: "Chưa có CK",
-    cnt_ck_lt_5: "SL CK < 5.0",
-    cnt_ck_ge_8: "SL CK ≥ 8.0",
-    cnt_term_ge_8: "SL ĐTB ≥ 8.0",
-    cnt_term_lt_5: "SL ĐTB < 5.0",
-    cnt_missing_tx: "Thiếu ĐĐGtx",
-    missing_tx_count: "Thiếu TX",
-    missing_gk_count: "Thiếu GK",
-    missing_ck_count: "Thiếu CK",
-    missing_eval_count: "Thiếu đánh giá",
-    missing_feedback_count: "Thiếu nhận xét",
-    is_locked_mid: "Khóa sổ GK",
-    is_locked_final: "Khóa sổ CK",
-    is_missing_tx: "Tình trạng ĐĐGtx",
-    is_missing_gk: "Tình trạng GK",
-    is_missing_ck: "Tình trạng CK",
-    is_missing_eval: "Tình trạng đánh giá",
-    has_final_feedback: "Nhận xét CK",
-    achievement_level: "Mức đạt (TT27)",
-    pass_fail_grade: "Đạt / Chưa đạt",
-    conduct_rating: "Rèn luyện",
-    academic_rating: "Học tập",
-    skill_score: "Điểm kỹ năng",
-    attitude_score: "Điểm thái độ",
-    overall_band: "Xếp loại năng lực",
-    rubric_feedback: "Nhận xét năng lực",
-    feedback_mid: "Nhận xét GK",
-    feedback_final: "Nhận xét CK",
-    homeroom_feedback: "Nhận xét GVCN",
-    remark_text: "Nhận xét tuần",
-    week_no: "Tuần",
-    need_attention: "Cần lưu ý",
-    loai: "Hạng mục",
-    gia_tri: "Kết quả",
-    nhan_xet: "Nhận xét",
-  };
+  const FRIENDLY_COL_LABELS = window.COLUMN_LABELS;
 
   const TECHNICAL_FLAG_COLS = new Set([
     "is_numeric",

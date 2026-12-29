@@ -128,7 +128,7 @@ async def local_reply(request, req, persona, connection, reader, *, activity=Non
         return step
 
     if plan:
-        label = 'Mình đang đếm sĩ số các lớp bạn được xem.' if school else 'Mình đang tra cứu số liệu theo yêu cầu.'
+        label = 'Đếm sĩ số các lớp bạn được xem.' if school else 'Tra cứu số liệu theo yêu cầu.'
         step = await invoke('query_data', plan, label)
         if school:
             answer, tables = _school_result(step)
@@ -139,7 +139,7 @@ async def local_reply(request, req, persona, connection, reader, *, activity=Non
             answer, tables = result['answer'], result['tables']
         answers.append(answer)
     if question:
-        step = await invoke('search_documents', {'query': question}, 'Mình đang tìm tài liệu liên quan đến câu hỏi.')
+        step = await invoke('search_documents', {'query': question}, 'Tìm tài liệu liên quan đến câu hỏi.')
         data = step.get('structured') or {}
         if step['is_error']:
             answers.append(_UNAVAILABLE)
@@ -153,7 +153,7 @@ async def local_reply(request, req, persona, connection, reader, *, activity=Non
                 snippet = hit['snippet'].strip().lstrip('#').strip()
                 answers.append(f"Theo {hit['source']}\n\n{snippet}")
     if not answers:
-        label = 'Mình đang xem cấu trúc dữ liệu để trả lời câu hỏi.'
+        label = 'Xem cấu trúc dữ liệu để trả lời câu hỏi.'
         if school and _NUMERIC.search(fold(message)) and not _STRUCTURE.search(fold(message)):
             answers.append(_NEED_MODEL)
         elif session:

@@ -20,3 +20,5 @@
 !widget/chat.js
 !widget/chat.css
 !widget/index.html
+!widget/*.woff2
+!widget/LICENSE-*.txt

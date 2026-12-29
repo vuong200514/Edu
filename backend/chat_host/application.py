@@ -31,9 +31,9 @@ class PublicProgress:
         if not isinstance(step, str) or status not in ('running', 'done', 'error'):
             return
         if step == 'ingress':
-            label = 'Mình đang kiểm tra phạm vi dữ liệu bạn được xem.'
+            label = 'Kiểm tra phạm vi dữ liệu bạn được xem.'
         elif step == 'resp_cache':
-            label = 'Mình đã dùng lại câu trả lời trong phiên này.'
+            label = 'Dùng lại câu trả lời trong phiên này.'
         elif not private and data.get('public') is True and re.fullmatch(r'model|finish|mcp_[1-9][0-9]{0,2}', step):
             label = progress.clean(data.get('label'))
         else:

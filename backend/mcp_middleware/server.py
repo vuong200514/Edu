@@ -108,7 +108,7 @@ MCP_TOOLS_SPEC: list[dict[str, Any]] = [
                 "column_labels": {
                     "type": "object",
                     "additionalProperties": {"type": "string"},
-                    "description": "SQL column/alias -> Vietnamese UI header.",
+                    "description": "SQL column/alias -> Vietnamese UI header with full diacritics, such as so_lop -> Số lớp. Label every alias you create.",
                 },
             },
             "required": ["sql"],

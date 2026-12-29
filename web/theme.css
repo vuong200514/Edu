@@ -35,7 +35,7 @@
   --low: #ff9f92;
   --shade: #03070ec7;
 }
-/* Sidebar: a dark wing beside the stage, except in the pale aurora. */
+/* Sidebar: a dark wing beside the stage. */
 [data-scene] {
   --rail: linear-gradient(180deg, #08203af5, #0a2947f0 58%, #0c3052db);
   --rail-ink: #f3f8fd;
@@ -51,50 +51,11 @@
   --rail: linear-gradient(180deg, #060d18f5, #081322e8 60%, #0a192bc7);
   --rail-action: #ffd27a;
 }
-[data-scene="aurora"] {
-  --bg: #080a16;
-  --surface: #15182c;
-  --raised: #20243f;
-  --tint: #2a2b57;
-  --ink: #f4f5ff;
-  --soft: #ced3ee;
-  --muted: #a5accd;
-  --line: #343a5c;
-  --accent: #a9b4ff;
-  --accent-strong: #c6ceff;
-  --on-accent: #12143a;
-  --rail: linear-gradient(180deg, #090b1af2, #0f1230e0 60%, #171642c4);
-  --rail-soft: #ccd1ee;
-  --rail-muted: #a0a7cb;
-  --rail-action: linear-gradient(115deg, #8ff0dd, #a9b4ff 55%, #e3a4f5);
-  --rail-on-action: #10122f;
-}
-[data-scene="dawn"] {
-  --bg: #fafbff;
-  --surface: #ffffff;
-  --raised: #eff0fb;
-  --tint: #e4e4fb;
-  --ink: #1d2142;
-  --soft: #3b4068;
-  --muted: #595f88;
-  --line: #d9dbf0;
-  --accent: #4a45b8;
-  --accent-strong: #38349a;
-  --rail: linear-gradient(180deg, #ffffffd9, #f6f4ffc2 60%, #f1eeffa6);
-  --rail-ink: #1d2142;
-  --rail-soft: #3b4068;
-  --rail-muted: #595f88;
-  --rail-line: #3a3a8a21;
-  --rail-hover: #4a45b812;
-  --rail-active: #4a45b821;
-  --rail-action: linear-gradient(115deg, #3565c4, #5a4fd0 55%, #9a45b8);
-  --rail-on-action: #ffffff;
-}
 
 /* "Tối giản": warm paper, one serif voice, no scenery. */
 [data-scene="paper"] {
   --column: 700px;
-  --serif: "Newsreader Variable", Georgia, serif;
+  --serif: "Newsreader Variable", "Times New Roman", serif;
   --bg: #faf9f5;
   --surface: #ffffff;
   --raised: #f1efe7;
@@ -220,4 +181,174 @@
 }
 [data-scene="paper"] .disclaimer {
   justify-content: center;
+}
+
+/* "Neubrutalism": flat color, thick black lines, hard shadows. */
+[data-scene="brutal"] {
+  --pop: #ffd932;
+  --mint: #86e8bd;
+  --edge: 1.5px solid #1b1c22;
+  --bg: #f6f7f1;
+  --surface: #ffffff;
+  --raised: #fff3b8;
+  --tint: #86e8bd;
+  --ink: #1b1c22;
+  --soft: #1b1c22;
+  --muted: #5a5c66;
+  --line: #1b1c22;
+  --accent: #1b1c22;
+  --accent-strong: #1b1c22;
+  --shade: #1b1c2299;
+  --rail: #ffffff;
+  --rail-ink: #1b1c22;
+  --rail-soft: #1b1c22;
+  --rail-muted: #5a5c66;
+  --rail-line: #1b1c22;
+  --rail-hover: #fff3b8;
+  --rail-active: #ffd932;
+  --rail-action: #ffd932;
+  --rail-on-action: #1b1c22;
+}
+[data-scene="brutal"].cinema {
+  background: radial-gradient(#1b1c2214 1px, transparent 1.5px) 0 0 / 14px 14px var(--bg);
+}
+[data-scene="brutal"] .wordmark {
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+/* Everything that can be pressed drops onto its own shadow. */
+[data-scene="brutal"]
+  :is(
+    .createThread,
+    .allSamples,
+    .primary,
+    .suggestions button,
+    .cinemaHeader button,
+    .answer-choices .q-chip,
+    .dialogButtons button
+  ) {
+  border: var(--edge);
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    translate 0.1s,
+    box-shadow 0.1s;
+}
+[data-scene="brutal"]
+  :is(
+    .createThread,
+    .allSamples,
+    .primary,
+    .suggestions button,
+    .cinemaHeader button,
+    .answer-choices .q-chip,
+    .dialogButtons button
+  ):active:enabled {
+  translate: 3px 3px;
+  box-shadow: 0 0 0 var(--ink);
+}
+/* Sidebar */
+[data-scene="brutal"] .chatRail {
+  box-shadow: none;
+  backdrop-filter: none;
+  border-right: var(--edge);
+}
+[data-scene="brutal"] .chatRail .createThread:hover:enabled {
+  filter: none;
+}
+[data-scene="brutal"] :is(.threadSearch, .railFoot) {
+  border-color: var(--ink);
+  border-width: 1.5px;
+}
+[data-scene="brutal"] .threadRow.selected {
+  outline: var(--edge);
+  outline-offset: -1.5px;
+}
+[data-scene="brutal"] .profileAvatar {
+  background: var(--mint);
+  border: var(--edge);
+}
+/* Start screen */
+[data-scene="brutal"] .intro {
+  text-align: center;
+}
+[data-scene="brutal"] .intro h1 {
+  margin: 0 0 14px;
+  font-family: inherit;
+  font-size: clamp(30px, 3.8vw, 48px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+[data-scene="brutal"] .introAsk {
+  rotate: -2deg;
+  display: inline-block;
+  padding: 6px 22px 10px;
+  background: var(--pop);
+  border: var(--edge);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+[data-scene="brutal"] .suggestions {
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+[data-scene="brutal"] .suggestions button {
+  font-weight: 600;
+  background: var(--surface);
+}
+[data-scene="brutal"] .suggestions button:hover:enabled {
+  background: var(--mint);
+}
+/* Composer */
+[data-scene="brutal"] .composerBox,
+[data-scene="brutal"] .composerBox:focus-within {
+  border: var(--edge);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+[data-scene="brutal"] .primary:enabled,
+[data-scene="brutal"] .primary:hover:enabled {
+  background: var(--pop);
+  color: var(--ink);
+}
+[data-scene="brutal"] .primary:disabled {
+  background: #e7e8e2;
+}
+/* Messages */
+[data-scene="brutal"] .question {
+  border: var(--edge);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+[data-scene="brutal"] :is(.chatTable, .examplesDialog, .threadDialog) {
+  border: var(--edge);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+[data-scene="brutal"] .chatTable {
+  margin: 14px 5px 11px 0;
+  width: auto;
+}
+[data-scene="brutal"] .chatTable th {
+  color: var(--ink);
+  background: var(--pop);
+}
+[data-scene="brutal"] .chatTable td {
+  border-top-color: #1b1c2233;
+}
+[data-scene="brutal"] .meter {
+  background: #e7e8e2;
+}
+[data-scene="brutal"] .toBottom {
+  border: var(--edge);
+}
+[data-scene="brutal"].cinema .answer-choices .q-chip {
+  border: var(--edge);
+}
+[data-scene="brutal"].cinema .answer-choices .q-chip:hover {
+  background: var(--mint);
 }

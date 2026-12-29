@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LMS mẫu có gắn trợ lý</title>
+  <!-- A mock-up of a school LMS for trying the widget. Every name and number is made up. -->
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100vh;padding:8px 8px 8px 0;display:grid;grid-template-columns:228px minmax(0,1fr);background:#0a0a0a;color:#111827;font:13px/20px Inter,"Segoe UI",system-ui,sans-serif}
+    svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .side{padding:14px 8px;overflow:hidden;color:#cfcfcf}
+    .side div{display:flex;align-items:center;gap:10px;height:35px;padding:0 9px}
+    .side div::after{margin-left:auto}
+    .side .more::after{content:"›";font-size:18px;color:#8a8a8a}
+    .side .open::after{content:"›";font-size:18px;rotate:90deg}
+    .side .open{color:#fff;font-weight:500}
+    .side .school{font-size:11px;color:#8a8a8a}
+    .side .school i{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#1d3fbb;color:#fff;font:600 13px/1 inherit}
+    .side .tag::after{content:"Mới";padding:0 8px;border-radius:99px;background:#ffc93c;color:#1a1a1a;font-size:10px;font-weight:600;line-height:17px}
+    .side hr{margin:12px 0;border:0;border-top:1px solid #ffffff1a}
+    .side .sub{height:33px;padding-left:36px;color:#b4b4b4}
+    .side .leaf{padding-left:59px}
+    .side .on{background:#ffffff1a;border-radius:8px;color:#fff;font-weight:500}
+    main{padding:16px;border-radius:12px;background:#f3f3f3;overflow:auto}
+    header,.filters,.stats{display:flex;align-items:center}
+    header{justify-content:space-between;height:28px}
+    h1{margin:0;font-size:16px;font-weight:600}
+    button{font:500 12px/18px inherit;font-family:inherit;border:0;border-radius:8px;padding:5px 10px;background:#fff;color:#303030;box-shadow:0 1px 0 #0000001f,0 0 0 1px #00000012}
+    header button{padding:5px 12px;background:#303030;color:#fff}
+    button:disabled{background:#e7e7e7;color:#9ca3af;box-shadow:none}
+    .tabs{display:flex;gap:4px;margin:22px 0 17px;padding:0 5px;border-radius:12px;background:#f5f5f5;box-shadow:0 1px 0 #d1d5db,0 0 0 1px #e2e4e8}
+    .tabs span{padding:8px 12px;color:#6b7280;border-bottom:2px solid transparent}
+    .tabs .on{color:#030712;border-color:#303030}
+    .filters{gap:12px;margin-bottom:12px}
+    .card{margin-bottom:16px;padding:16px;border-radius:8px;background:#fff;box-shadow:0 1px 2px #0000001a}
+    .card b{font-weight:600}
+    .stats{margin:8px 0 12px;border-radius:12px;box-shadow:0 1px 2px #00000026,0 0 0 1px #eceef1}
+    .stats div{flex:1;padding:16px 20px;color:#6b7280}
+    .stats div+div{border-left:1px solid #e5e7eb}
+    .stats b{display:block;color:#111827}
+    .grid{overflow-x:auto;border:1px solid #e1e4e9;border-radius:8px}
+    table{border-collapse:collapse;width:100%}
+    th{height:38px;font-weight:500;background:#f6f8fb}
+    td,th{min-width:166px;padding:8px;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb}
+    td:first-child,th:first-child{min-width:68px;padding-left:12px;text-align:left}
+    tr:last-child td{border-bottom:0}
+    td small{display:block;font-size:11px;color:#6b7280;padding-left:3px}
+    td:first-child small{font-size:13px;padding:0}
+    td em{font-style:normal;padding:2px 9px;border-radius:99px;background:#fff1bf;color:#7a5200}
+    td em.ok{background:#cdf7d6;color:#0b5b2b}
+    @media(max-width:760px){body{display:block;padding:0}.side{display:none}main{height:100%;border-radius:0}}
+  </style>
+</head>
+<body>
+  <nav class="side" aria-label="Menu mẫu">
+    <div class="school"><i>S</i>Trường Liên cấp Sao Khuê</div>
+    <div><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>Thông báo</div>
+    <div class="tag"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Tin nhắn</div>
+    <hr>
+    <div><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"/></svg>Điều hành</div>
+    <div class="open"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></svg>Giáo vụ</div>
+    <div class="sub more">Điểm tiểu học</div>
+    <div class="sub open">Điểm trung học</div>
+    <div class="sub leaf on">Nhập điểm môn học</div>
+    <div class="sub leaf">Điểm theo học sinh</div>
+    <div class="sub leaf">Đánh giá của GVCN</div>
+    <div class="sub more">Quản lý chuyên môn</div>
+    <div class="sub">Thời khóa biểu</div>
+    <div class="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>Điểm danh</div>
+    <div class="more"><svg viewBox="0 0 24 24"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>Thư viện</div>
+  </nav>
+  <main>
+    <header><h1>Nhập điểm môn học</h1><button type="button">Tải lên</button></header>
+    <div class="tabs"><span class="on">Giữa kỳ</span><span>Cuối kỳ</span></div>
+    <div class="filters"><button type="button">Học kỳ 1 ▾</button><button type="button">Khối học: Tất cả ▾</button><button type="button" disabled>Lớp học: Tất cả ▾</button></div>
+    <div id="grades"></div>
+  </main>
+  <script>
+    // 1 done, 0 not done, - no such subject. Made-up rows.
+    const subjects = ['Toán', 'Ngữ Văn', 'Tiếng Anh', 'Vật lý', 'Hóa học', 'Lịch sử', 'Tin học']
+    const grades = {'Khối 10': {'10A1': '10-0010', '10A2': '0100-01'}, 'Khối 11': {'11A1': '0-01000', '11A2': '1000-0-'},
+      'Khối 12': {'12A1': '1100100', '12A2': '00-0010'}}
+    document.getElementById('grades').innerHTML = Object.entries(grades).map(([grade, classes]) => {
+      const all = Object.values(classes).join('').replaceAll('-', ''), done = all.replaceAll('0', '').length
+      const rows = Object.entries(classes).map(([name, row], at) => `<tr><td>${name}<small>Sĩ số: ${30 + at}</small></td>` + [...row].map((state, i) =>
+        `<td>${state === '-' ? '--' : `<em class="${state === '1' ? 'ok' : ''}">${state === '1' ? 'Đã hoàn thành (2/2)' : 'Chưa hoàn thành (0/2)'}</em><small>GVBM: Giáo viên mẫu ${i + 1}</small>`}</td>`).join('') + '</tr>').join('')
+      return `<section class="card"><b>${grade}</b><div class="stats"><div>Tất cả<b>${all.length}</b></div><div>Đã hoàn thành<b>${done}</b></div><div>Chưa hoàn thành<b>${all.length - done}</b></div></div>
+        <div class="grid"><table><tr><th>Tên lớp</th>${subjects.map((s) => `<th>${s}</th>`).join('')}</tr>${rows}</table></div></section>`
+    }).join('')
+  </script>
+  <!-- The two script tags below are all a site needs. -->
+  <script src="/widget/v1/assistant.js"></script>
+  <script>
+    Assistant.mount({title:'LMS AI', theme:'bold', color:'#ffc93c', accounts:true, themes:true,
+      suggestions:['Có bao nhiêu học sinh?','Lớp nào có điểm cuối kỳ thấp nhất?','Thời hạn nộp đơn phúc khảo?']})
+  </script>
+</body>
+</html>

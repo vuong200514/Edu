@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <title>LMS AI · Hỏi dữ liệu học vụ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='22' text-anchor='middle' fill='white' font-family='Arial' font-weight='800' font-size='11'%3EMCP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/chat.css">
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/scene.css">
+  <link rel="stylesheet" href="/static/shell.css">
+</head>
+<body class="cinema withRail" data-theme="light" data-scene="paper">
+  <!-- Icons from Lucide, ISC License. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-square-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-panel-left-close" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-message-square-plus" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M12 8v6"/><path d="M9 11h6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+    <symbol id="i-book-open-text" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></symbol>
+    <symbol id="i-table-2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><path d="M4.929 4.929 19.07 19.071"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-text-search" viewBox="0 0 24 24"><path d="M21 5H3"/><path d="M10 12H3"/><path d="M10 19H3"/><circle cx="17" cy="15" r="3"/><path d="m21 19-1.9-1.9"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+  </svg>
+  <div id="backdrop"></div>
+
+  <div class="railShade" id="rail-shade"></div>
+  <div class="chatRail" id="rail" role="navigation" aria-label="Lịch sử trò chuyện" tabindex="-1">
+    <div class="railHead">
+      <span class="wordmark">LMS AI</span>
+      <button type="button" id="rail-close" aria-label="Thu gọn thanh bên" title="Thu gọn thanh bên"><svg class="icon" aria-hidden="true"><use href="#i-panel-left-close"/></svg></button>
+    </div>
+    <button type="button" class="createThread" id="btn-new-session"><svg class="icon" aria-hidden="true"><use href="#i-square-pen"/></svg>Cuộc trò chuyện mới</button>
+    <div class="threadSearch">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="thread-search" aria-label="Tìm cuộc trò chuyện" placeholder="Tìm cuộc trò chuyện" autocomplete="off">
+    </div>
+    <div class="threadList" id="thread-list"></div>
+    <div class="railWarning" id="rail-warning" role="status" hidden></div>
+    <div class="scenePicker" data-scene-picker role="group" aria-label="Giao diện"></div>
+    <div class="railFoot">
+      <button type="button" class="railProfile" id="btn-account" title="Chuyển tài khoản" disabled>
+        <span class="profileAvatar" id="profile-avatar" aria-hidden="true"></span>
+        <span class="profileDetails"><strong id="profile-name">Đang tải…</strong><span id="profile-role"></span></span>
+      </button>
+      <button type="button" class="usageButton" id="btn-usage" data-open-settings aria-label="Lượt hỏi và giao diện" title="Lượt hỏi và giao diện">
+        <svg class="usageRing" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" pathLength="100"/><circle class="left" id="usage-ring" cx="18" cy="18" r="14" pathLength="100"/><rect x="14" y="14" width="8" height="8" rx="1.4" transform="rotate(45 18 18)"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chatPane" id="chat-pane">
+    <header class="cinemaHeader">
+      <button type="button" class="showRail" id="rail-open" aria-label="Mở thanh bên" title="Mở thanh bên"><svg class="icon" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <div class="wordmark" id="header-wordmark">LMS AI</div>
+      <div class="threadHeading" id="thread-heading"></div>
+      <span class="spacer"></span>
+      <button type="button" class="newChat" id="btn-new-compact" aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới"><svg class="icon" aria-hidden="true"><use href="#i-message-square-plus"/></svg></button>
+    </header>
+    <main class="split-workspace">
+      <section class="main-pane">
+        <div class="tab-content active" id="tab-chat">
+          <div class="editor welcome" id="chat-editor">
+            <div class="chatViewport">
+              <div class="conversation" id="chat-messages" role="log" aria-label="Hội thoại với LMS AI"></div>
+              <button type="button" class="toBottom" id="to-bottom" title="Xuống cuối hội thoại" aria-label="Xuống cuối hội thoại" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+            </div>
+            <form class="composerBox" id="chat-form">
+              <textarea id="chat-input" class="composer" rows="1" maxlength="4000" aria-label="Câu hỏi cho AI" autocomplete="off" spellcheck="false"></textarea>
+              <footer>
+                <button type="button" class="allSamples" id="btn-samples" title="Các câu hỏi thường gặp"><svg class="icon" aria-hidden="true"><use href="#i-book-open-text"/></svg><span>Các câu hỏi thường gặp</span></button>
+                <span class="spacer"></span>
+                <button type="button" class="fillHint" id="btn-fill" title="Điền câu gợi ý" aria-label="Điền câu gợi ý" hidden>Tab</button>
+                <button type="submit" class="primary" id="btn-send" title="Gửi" aria-label="Gửi" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="primary" id="btn-stop" title="Dừng" aria-label="Dừng" hidden><svg class="icon" aria-hidden="true"><use href="#i-square"/></svg></button>
+              </footer>
+            </form>
+            <div class="suggestions" id="quick-prompts" aria-label="Câu hỏi gợi ý"></div>
+            <small class="disclaimer">AI có thể nhầm, bạn nhớ đối chiếu số liệu.</small>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="examplesDialog settingsDialog" id="settings-dialog" aria-label="Lượt hỏi và giao diện">
+    <h3>Lượt hỏi hôm nay<button type="button" data-close-dialog aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></h3>
+    <div><p class="usageText" id="usage-text"></p><p class="usageTitle">Giao diện</p><div class="scenePicker" data-scene-picker role="group" aria-label="Giao diện"></div></div>
+  </dialog>
+  <dialog class="examplesDialog" id="samples-dialog" aria-label="Các câu hỏi thường gặp">
+    <h3>Các câu hỏi thường gặp<button type="button" data-close-dialog aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></h3>
+    <div id="samples-list"></div>
+  </dialog>
+  <dialog class="examplesDialog accountDialog" id="account-dialog" aria-label="Chuyển tài khoản">
+    <h3>Chuyển tài khoản<button type="button" data-close-dialog aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></h3>
+    <div id="account-list"></div>
+  </dialog>
+  <div class="switching" id="switching" hidden>
+    <p class="switchSaid" id="switch-line" role="status"></p>
+    <div class="switchText" id="switch-text" aria-hidden="true"></div>
+  </div>
+  <dialog class="threadDialog" id="thread-dialog" aria-label="Quản lý cuộc trò chuyện"></dialog>
+
+  <script src="/static/scene.js"></script>
+  <script src="/static/shell.js"></script>
+  <script src="/static/chat-table.js"></script>
+  <script src="/static/markdown.js"></script>
+  <script src="/static/chat-page.js"></script>
+</body>
+</html>

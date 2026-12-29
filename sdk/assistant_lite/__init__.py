@@ -41,6 +41,12 @@ def _load_widget(directory: str | Path) -> dict[str, tuple[bytes, str]]:
         if path != root / name or not path.is_file():
             raise ValueError(f"Invalid widget asset: {name}")
         assets[name] = (path.read_bytes(), mime)
+    # Without these the chat falls back to the reader's own fonts.
+    for name in ("sans-400.woff2", "sans-600.woff2", "sans-vi-400.woff2", "sans-vi-600.woff2",
+                 "serif.woff2", "serif-vi.woff2"):
+        path = (root / name).resolve()
+        if path == root / name and path.is_file():
+            assets[name] = (path.read_bytes(), "font/woff2")
     return assets
 
 

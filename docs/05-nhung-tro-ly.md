@@ -378,7 +378,7 @@ Khi đã truyền `widget_dir`, SDK phục vụ bốn tệp của [widget](../wi
 <script src="/widget/v1/assistant.js"></script>
 <script>
   const chat = Assistant.mount({
-    endpoint: '/api/assistant/chat', title: 'Trợ lý', color: '#116554',
+    endpoint: '/api/assistant/chat', title: 'Trợ lý', color: '#14508c',
     position: 'bottom-right', csrf: () => document.querySelector('meta[name=csrf]').content,
     suggestions: ['Tổng phí vận chuyển', 'Phí vận chuyển theo kho']
   })
@@ -386,6 +386,30 @@ Khi đã truyền `widget_dir`, SDK phục vụ bốn tệp của [widget](../wi
 ```
 
 `chat.open()` mở từ menu, `chat.close()` thu nhỏ. Dùng `launcher: false` khi đã có nút riêng. Gọi **`chat.destroy()` trước khi đổi tài khoản hoặc đăng xuất** rồi mount lại sau xác thực. Gọi tương tự khi nhận thông báo quyền đã đổi để xóa nội dung ngay. Backend kiểm tra quyền mỗi lượt, vé đang lưu hành còn hiệu lực tối đa 5 phút. Với proxy không hỗ trợ SSE, chọn `stream: false`.
+
+Để mở chat **nguyên trang** thay cho nút nổi, truyền `container: document.getElementById('chat')`. Phần tử này cần có chiều cao, ví dụ `height: 100dvh`. Nút nổi mặc định ghi “Hỏi” kèm `title`, truyền `label` để đổi chữ.
+
+Nút **Lịch sử** mở lại các cuộc trò chuyện cũ. Danh sách gồm tối đa 50 cuộc, nằm trong `localStorage` và chỉ hiện các cuộc có cùng `context` (người đang hỏi). Nội dung nằm ở server, server kiểm tra người đọc mỗi lần mở.
+
+Truyền `theme: 'bold'` để có giao diện viền đậm, nền chấm giống trang chat đầy đủ. Khi đó `color` là màu nhấn, mặc định vàng. Không truyền thì dùng bản đơn giản. Các giá trị khác là `paper`, `day` và `night`. Truyền `themes: true` để người dùng tự đổi trong khung chat, lựa chọn được nhớ trên trình duyệt.
+
+Ngoài `start`, `delta`, `table`, `done`, `error`, backend có thể gửi thêm ba sự kiện. `step` với `{"id": "...", "state": "running|done|error", "text": "..."}` thêm hoặc cập nhật một dòng trong danh sách bước. `status` với `{"text": "..."}` thay dòng “Đang xử lý…” trong lúc chờ. `choices` với `{"items": ["..."]}` hiện các lựa chọn để người dùng bấm. Câu trả lời hiển thị chữ đậm, danh sách, tiêu đề và bảng Markdown, không nhận HTML.
+
+## Chat học vụ trên cổng riêng
+
+[backend/widget_app.py](../backend/widget_app.py) đưa bộ hỏi đáp học vụ vào giao diện chat này. Đặt `WIDGET_PERSONA` và `WIDGET_API_KEY` trong `.env`, chuẩn bị ClickHouse như bản demo rồi chạy.
+
+```powershell
+python -m uvicorn backend.widget_app:app --host 127.0.0.1 --port 8010
+```
+
+Mở `http://127.0.0.1:8010/` để chat nguyên trang, `http://127.0.0.1:8010/nhung-thu` để xem nút nổi trên một trang mẫu.
+
+**Khi đưa lên máy chủ, chạy `backend.widget_app`, không mở `backend.app` ra ngoài.** `backend.app` là trang demo, ai vào được cũng chọn được vai trò, lấy vé và đọc bảng gốc. Cổng riêng chỉ mở trang chat, tệp widget, một đường dẫn hỏi đáp và `GET /healthz`. Trình duyệt không nhận SQL, vé, tên mô hình hay khóa API.
+
+- **Đăng nhập.** Hiện mọi người mở trang đều hỏi với vai trò `WIDGET_PERSONA`, và ai có đường dẫn cũng dùng được khóa AI. Trước khi mở công khai hoặc dùng dữ liệu thật, thay hàm `current_user` bằng đăng nhập của trang web trường.
+- **Cùng tên miền.** Widget chỉ gọi API cùng origin với trang chứa nó. Để gắn vào trang trường, cho reverse proxy của trang đó chuyển `/widget/v1/` và `/api/assistant/chat` tới cổng này.
+- **HTTPS.** Đặt sau reverse proxy có HTTPS, giữ nguyên `Host`, tắt buffering, và chạy uvicorn với `--proxy-headers --forwarded-allow-ips` là địa chỉ của proxy. Thiếu bước này, yêu cầu chat bị từ chối với mã 403.
 
 ## Nhúng ứng dụng
 
