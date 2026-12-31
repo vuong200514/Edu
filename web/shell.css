@@ -599,7 +599,7 @@ dialog {
   }
 }
 @media (max-height: 620px) {
-  .chatRail .scenePicker {
+  body:has(#settings-dialog) .chatRail .scenePicker {
     display: none;
   }
 }
@@ -754,16 +754,65 @@ button.railProfile:disabled {
 .usageButton.low .left {
   stroke: #d9480f;
 }
-.usageText,
-.usageTitle {
+.usage {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+}
+.usageTip,
+.usageBox {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.usageTip {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #1c1c1e;
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease;
+}
+.usageButton:focus-visible:not([aria-expanded="true"]) + .usageTip {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) {
+  .usageButton:hover:not([aria-expanded="true"]) + .usageTip {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.usageBox {
+  width: 216px;
+  padding: 6px 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 28px #0000001f;
+}
+.usageBox[hidden] {
+  display: none;
+}
+.usageBox h4 {
+  margin: 0 0 4px;
+  padding: 5px 0 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.usageBox p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0;
-}
-.usageText strong {
-  font-size: 22px;
-  font-weight: 600;
-  margin-right: 6px;
-}
-.usageTitle {
-  margin: 18px 0 8px;
-  font-weight: 600;
+  padding: 5px 0;
 }

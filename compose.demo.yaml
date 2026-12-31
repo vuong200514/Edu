@@ -70,6 +70,7 @@ services:
       WIDGET_API_KEY: ${WIDGET_API_KEY:-}
       LLM_PROVIDER: ${LLM_PROVIDER:-kingofapi}
       LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+      LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-}
     volumes: [chat:/app/data]
     depends_on:
       setup: {condition: service_completed_successfully}

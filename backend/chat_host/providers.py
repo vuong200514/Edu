@@ -9,7 +9,7 @@ DEFAULT_OPENAI_BASE_URL = os.getenv('OPENAI_BASE_URL', '')
 ANTHROPIC_DEFAULT_BASE_URL = 'https://api.anthropic.com'
 KINGOFAPI_DEFAULT_BASE_URL = 'https://kingofapi.store/v1'
 KINGOFAPI_REASONING_EFFORT = os.getenv('KINGOFAPI_REASONING_EFFORT','').strip()
-from . import progress
+from . import gemini_models, progress
 from .pricing import add_price, finish_price
 from .report_summary import final_spec, finish_only, finish_turn
 
@@ -131,7 +131,9 @@ async def _run_live_gemini_loop(
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    # No retries here: gemini_models moves on to another model, or waits when there is none.
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(
+        timeout=30_000, retry_options=types.HttpRetryOptions(attempts=1)))
     func_decls = []
     for t in tool_specs:
         clean_schema = _strip_additional_properties(copy.deepcopy(t["inputSchema"]))
@@ -179,9 +181,7 @@ async def _run_live_gemini_loop(
             cfg.system_instruction = scope_note + '\n' + final_spec(tool_specs, steps)[0]['description']
         cfg.tool_config = types.ToolConfig(function_calling_config=types.FunctionCallingConfig(
             mode='ANY', allowed_function_names=['finish'] if last else None))
-        resp = await asyncio.to_thread(
-            client.models.generate_content, model=model_name, contents=contents, config=cfg,
-        )
+        resp = await gemini_models.generate(client, api_key, model_name, contents=contents, config=cfg)
         record_usage(resp)
 
         cand = resp.candidates[0]

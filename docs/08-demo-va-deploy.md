@@ -14,6 +14,14 @@ Bản demo gồm trang chat, widget, ClickHouse và dữ liệu mẫu, chạy b�
 
    `LLM_PROVIDER` nhận `anthropic`, `openai`, `gemini` hoặc `kingofapi`.
 
+   Riêng Gemini có thể xoay tua nhiều model. Khi model chính hết lượt hoặc quá tải, hệ thống chuyển sang model kế tiếp rồi tự quay lại sau. Model im quá 4 giây thì hệ thống hỏi thêm model kế tiếp và lấy câu trả lời đến trước:
+
+   ```
+   LLM_PROVIDER=gemini
+   LLM_MODEL=gemini-3.1-flash-lite
+   LLM_FALLBACK_MODELS=gemini-3.5-flash-lite,gemini-3-flash-preview,gemini-3.5-flash
+   ```
+
 2. Chạy lệnh sau. Lần đầu mất vài phút để tải và build.
 
    ```powershell

@@ -390,12 +390,30 @@
     ring.style.strokeDasharray = `${share} 100`;
     ring.style.visibility = share ? "" : "hidden";
     $("btn-usage").classList.toggle("low", share <= 20);
-    $("btn-usage").title = usage ? `Còn ${share}% lượt hỏi hôm nay` : "Không giới hạn lượt hỏi";
-    $("btn-usage").setAttribute("aria-label", $("btn-usage").title);
-    const text = $("usage-text");
-    if (usage) text.replaceChildren(el("strong", "", `Còn ${share}%`), ` ${usage.left}/${usage.limit} câu. Làm mới lúc 0 giờ.`);
-    else text.textContent = "Không giới hạn.";
+    const short = usage ? `Lượt hỏi hôm nay · còn ${share}%` : "Không giới hạn lượt hỏi";
+    $("btn-usage").setAttribute("aria-label", short);
+    $("usage-tip").textContent = short;
+    const row = (name, value) => {
+      const line = el("p");
+      line.append(el("span", "", name), el("span", "", value));
+      return line;
+    };
+    $("usage-box").replaceChildren(el("h4", "", "Lượt hỏi"), ...(usage
+      ? [row("Hôm nay", `Còn ${share}%`), row("Số câu", `${usage.left}/${usage.limit}`), row("Làm mới", "0 giờ")]
+      : [row("Hôm nay", "Không giới hạn")]));
   }
+  function openUsage(open) {
+    $("usage-box").hidden = !open;
+    $("btn-usage").setAttribute("aria-expanded", String(open));
+  }
+  $("btn-usage").addEventListener("click", () => openUsage($("usage-box").hidden));
+  document.addEventListener("pointerdown", (event) => { if (!event.target.closest(".usage")) openUsage(false); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || $("usage-box").hidden) return;
+    event.stopPropagation(); // On a phone Escape would also close the sidebar.
+    openUsage(false);
+    $("btn-usage").focus();
+  });
 
   // Uneven on purpose. Equal steps look like a slideshow.
   const PACE = [1100, 950, 1050, 950, 1150, 900];

@@ -73,6 +73,8 @@ DEFAULT_GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
 DEFAULT_OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
 DEFAULT_OPENAI_BASE_URL: str = os.getenv("OPENAI_BASE_URL", "")
 DEFAULT_LLM_MODEL: str = os.getenv("LLM_MODEL", "claude-haiku-5-5")
+# Gemini only: models to use, in this order, while LLM_MODEL is out of quota or busy.
+LLM_FALLBACK_MODELS: tuple[str, ...] = tuple(filter(None, map(str.strip, os.getenv("LLM_FALLBACK_MODELS", "").split(","))))
 
 # Empty delegates effort to the selected provider. Set explicitly only for supported models.
 KINGOFAPI_REASONING_EFFORT = os.getenv("KINGOFAPI_REASONING_EFFORT", "").strip()

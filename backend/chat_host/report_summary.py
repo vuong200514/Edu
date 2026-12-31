@@ -7,7 +7,7 @@ from .verify import REVIEW, WARNING
 
 FINISH = {
     'name': 'finish',
-    'description': 'End the turn. Give a concise Vietnamese answer and the ordered result_id values to display. For requested lists select their result_id even with a partial or empty preview. table_rows is the available count. Never select a query you ran only to check totals or coverage. Use [] for prose only. Call alone.',
+    'description': "End the turn. Give a concise answer in the language of the user's latest message and the ordered result_id values to display. For requested lists select their result_id even with a partial or empty preview. table_rows is the available count. Never select a query you ran only to check totals or coverage. Use [] for prose only. Call alone.",
     'inputSchema': {
         'type': 'object',
         'properties': {

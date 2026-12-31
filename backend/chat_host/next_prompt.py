@@ -7,6 +7,7 @@ import httpx
 
 from backend.config import KINGOFAPI_REASONING_EFFORT
 
+from . import gemini_models
 from .privacy import CODE, Names
 
 TURNS = 6
@@ -83,6 +84,11 @@ async def complete(model, prompt, *, transport=None):
             return ''.join(part.get('text', '') for part in response.json()['content'] if part['type'] == 'text')
         if model['provider'] == 'gemini':
             base = base.removesuffix('/v1') + '/v1beta/openai'
+            # The suggestion is a nicety, so it leaves the main model's quota for the answers.
+            name, wait = gemini_models.pick(key, gemini_models.order(model['model'], spare=True))
+            if wait:
+                return ''
+            model = dict(model, model=name)
         body = dict(model=model['model'], messages=[dict(role='system', content=GUIDE), dict(role='user', content=prompt)])
         body['max_completion_tokens' if model['provider'] == 'openai' else 'max_tokens'] = 1024
         if model['provider'] == 'kingofapi' and KINGOFAPI_REASONING_EFFORT:
@@ -90,6 +96,8 @@ async def complete(model, prompt, *, transport=None):
         response = await client.post(base + '/chat/completions', headers={'Authorization': 'Bearer ' + key}, json=body)
         if response.status_code == 400 and body.pop('reasoning_effort', None):
             response = await client.post(base + '/chat/completions', headers={'Authorization': 'Bearer ' + key}, json=body)
+        if model['provider'] == 'gemini' and response.is_error:
+            gemini_models.rest(key, model['model'], response.status_code, response.text)
         response.raise_for_status()
         return response.json()['choices'][0]['message']['content']
 

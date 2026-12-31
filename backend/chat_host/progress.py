@@ -7,13 +7,13 @@ from copy import deepcopy
 
 
 _FIELD_DESCRIPTION = (
-    'Một câu tiếng Việt ngắn, dễ hiểu về việc đang làm và mục đích. Bắt đầu bằng động từ, không xưng hô, không viết “Mình đang”. Không SQL, tên công cụ, '
-    'schema, JSON, tên riêng, ID, số liệu, thông tin riêng tư hay suy luận.'
+    'One short plain Vietnamese sentence on the current action and its purpose. Start with a verb, no pronoun, never “Mình đang”. '
+    'No SQL, tool, table or column names, schema, JSON, proper names, IDs, figures, private data or reasoning.'
 )
 GUIDANCE = (
-    'Trong mỗi lượt JSON, kể cả finish, viết trường tiến trình progress đầu tiên nếu có. '
-    f'{_FIELD_DESCRIPTION} Tối đa 140 ký tự. Chỉ viết hoa đầu câu, không dùng chữ số hay tên '
-    'bảng, cột. Ví dụ “Đối chiếu điểm để tìm những môn cần cải thiện.”'
+    'In every JSON call, finish included, write the progress field first if present. '
+    f'{_FIELD_DESCRIPTION} At most 140 characters, sentence case, no digits. '
+    'Example: “Đối chiếu điểm để tìm những môn cần cải thiện.”'
 )
 _OLD_EXPLANATION = 'First, one brief Vietnamese action with scope and criterion. No SQL or private reasoning.'
 
@@ -31,7 +31,7 @@ def with_updates(tool_specs):
         explanation = fields.get('explanation')
         if (tool['name'] == 'query_data' and isinstance(explanation, dict)
                 and explanation.get('description') == _OLD_EXPLANATION):
-            explanation['description'] = 'Tiêu đề bảng ngắn bằng tiếng Việt, nêu phạm vi và tiêu chí.'
+            explanation['description'] = 'Short Vietnamese table title with scope and criterion.'
         label = {'type': 'string', 'description': _FIELD_DESCRIPTION, 'minLength': 1, 'maxLength': 140}
         schema['properties'] = {'progress': label, **fields}
         schema['required'] = ['progress', *(k for k in schema.get('required', []) if k != 'progress')]

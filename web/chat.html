@@ -62,9 +62,13 @@
         <span class="profileAvatar" id="profile-avatar" aria-hidden="true"></span>
         <span class="profileDetails"><strong id="profile-name">Đang tải…</strong><span id="profile-role"></span></span>
       </button>
-      <button type="button" class="usageButton" id="btn-usage" data-open-settings aria-label="Lượt hỏi và giao diện" title="Lượt hỏi và giao diện">
+      <div class="usage">
+      <button type="button" class="usageButton" id="btn-usage" aria-expanded="false" aria-controls="usage-box">
         <svg class="usageRing" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" pathLength="100"/><circle class="left" id="usage-ring" cx="18" cy="18" r="14" pathLength="100"/><rect x="14" y="14" width="8" height="8" rx="1.4" transform="rotate(45 18 18)"/></svg>
       </button>
+      <div class="usageTip" id="usage-tip" aria-hidden="true"></div>
+      <div class="usageBox" id="usage-box" role="group" aria-label="Lượt hỏi" hidden></div>
+      </div>
     </div>
   </div>
 
@@ -102,10 +106,6 @@
     </main>
   </div>
 
-  <dialog class="examplesDialog settingsDialog" id="settings-dialog" aria-label="Lượt hỏi và giao diện">
-    <h3>Lượt hỏi hôm nay<button type="button" data-close-dialog aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></h3>
-    <div><p class="usageText" id="usage-text"></p><p class="usageTitle">Giao diện</p><div class="scenePicker" data-scene-picker role="group" aria-label="Giao diện"></div></div>
-  </dialog>
   <dialog class="examplesDialog" id="samples-dialog" aria-label="Các câu hỏi thường gặp">
     <h3>Các câu hỏi thường gặp<button type="button" data-close-dialog aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></h3>
     <div id="samples-list"></div>

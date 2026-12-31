@@ -51,7 +51,7 @@ def build_scope_note(scope: Any, persona: SchoolAccount) -> str:
     school_txt = ", ".join(f"{sid}:{sname}" for sid, sname in sorted(schools.items()))
     parts = [
         f"Hồ sơ: {persona.full_name} | Vai trò: {persona.role_label} ({persona.role_code})",
-        "Xưng hô trung tính, không suy đoán giới tính hay chức danh.",
+        "Address the user neutrally. Do not assume gender or title.",
         f"Năm học hiện tại: school_year_id={scope.school_year_id} | Học kỳ mặc định: term_id={scope.default_term_id} | Cơ sở: {school_txt}",
     ]
     if broad_grants:
